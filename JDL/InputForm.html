@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobdesk Daily Leader</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --brand: #d84315;
+      --brand-hover: #bf360c;
+      --text: #1f2937;
+      --muted: #5f6368;
+      --border: #d1d5db;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 14px auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      border-top: 5px solid var(--brand);
+      padding: 24px 20px 26px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Gate Login JARIMANIS */
+    .login-card {
+      max-width: 460px;
+      margin: 28px auto;
+      text-align: center;
+    }
+
+    .brand-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--brand);
+      margin: 0 0 12px;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0 auto 22px;
+      max-width: 360px;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .login-input::placeholder {
+      color: #6b7280;
+    }
+
+    .login-input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(216, 67, 21, 0.14);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--brand);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Header & Navigasi */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 14px;
+    }
+
+    .app-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--brand);
+      margin: 0 0 4px;
+      text-transform: uppercase;
+    }
+
+    .user-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      padding: 7px 11px;
+      background: #fff3ef;
+      color: var(--brand);
+      border: 1px solid #f8bba8;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-nav:hover {
+      background: #ffe4dc;
+    }
+
+    /* Tab Mode Input */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px 12px;
+      border: 1px solid #f3c6b8;
+      background: #fff8f6;
+      color: var(--brand);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+
+    .section-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand);
+      margin: 16px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f3d2c8;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+
+    .req-star {
+      color: var(--brand);
+    }
+
+    input[type="date"],
+    input[type="month"],
+    input[type="time"],
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(216, 67, 21, 0.12);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background: #fafafa;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+    }
+
+    .seg-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .seg-row {
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid var(--brand);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: #fafafa;
+    }
+
+    .seg-label {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+
+    .seg-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .seg-sync-note {
+      display: block;
+      margin: 14px 0;
+      padding: 10px 12px;
+      background: #fff5f2;
+      border: 1px solid #fad2c5;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brand);
+      text-align: center;
+    }
+
+    .val-banner {
+      margin-top: 12px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+      text-align: center;
+    }
+
+    .val-banner.show {
+      display: block;
+    }
+
+    .val-banner.ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #a7f3d0;
+    }
+
+    .val-banner.err {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: 1px solid #fecaca;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HALAMAN LOGIN JARIMANIS -->
+    <div id="loginBox" class="card login-card">
+      <h1 class="brand-title">JOBDESK DAILY LEADER</h1>
+      <p class="brand-subtitle">
+        Masukkan alamat email Anda yang terdaftar di JARIMANIS untuk membuka halaman input.
+      </p>
+      <input
+        type="email"
+        id="loginEmail"
+        class="login-input"
+        placeholder="contoh: namaemail@gmail.com"
+        onkeydown="if(event.key==='Enter'){ event.preventDefault(); handleLogin(); }"
+      />
+      <button type="button" id="btnLogin" class="btn-primary" onclick="handleLogin()">
+        MASUK APLIKASI
+      </button>
+      <div id="loginBanner" class="val-banner"></div>
+    </div>
+
+    <!-- HALAMAN UTAMA INPUT -->
+    <div id="mainApp" class="card" style="display:none;">
+      <div class="topbar">
+        <div>
+          <h1 class="app-title">JOBDESK DAILY LEADER</h1>
+          <div id="userInfo" class="user-meta">Memuat sesi...</div>
+        </div>
+        <div class="nav-actions">
+          <button type="button" id="btnNavSpv" class="btn-nav" style="display:none;" onclick="bukaHalaman('spv')">Rekap SPV</button>
+          <button type="button" id="btnNavTm" class="btn-nav" style="display:none;" onclick="bukaHalaman('tm')">Rekap TM</button>
+          <button type="button" class="btn-nav" onclick="handleLogout()">Keluar</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" id="tabBtnHarian" class="tab-btn active" onclick="switchTab('harian')">
+          1. Input Closing Harian
+        </button>
+        <button type="button" id="tabBtnMingguan" class="tab-btn" onclick="switchTab('mingguan')">
+          2. Segmentasi Mingguan
+        </button>
+      </div>
+
+      <!-- TAB 1: CLOSING HARIAN (simpanLaporan) -->
+      <form id="formClosingHarian" onsubmit="handleSubmitHarian(event)">
+        <div class="section-title">Identitas & Outlet</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="tglHarian">Tanggal Laporan <span class="req-star">*</span></label>
+            <input type="date" id="tglHarian" required />
+          </div>
+          <div class="form-group">
+            <label for="spvHarian">Nama SPV <span class="req-star">*</span></label>
+            <select id="spvHarian" onchange="filterOutletHarian()" required>
+              <option value="">-- Memuat SPV --</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="outletHarian">Nama Outlet <span class="req-star">*</span></label>
+          <select id="outletHarian" required>
+            <option value="">-- Pilih SPV Dulu --</option>
+          </select>
+        </div>
+
+        <div class="section-title">Omset & Transaksi Harian</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="salesHarian">Actual Sales (Rp) <span class="req-star">*</span></label>
+            <input type="number" id="salesHarian" class="input-nominal" inputmode="numeric" min="1" step="1" placeholder="Contoh: 3500000" required />
+          </div>
+          <div class="form-group">
+            <label for="cuHarian">Jumlah CU <span class="req-star">*</span></label>
+            <input type="number" id="cuHarian" class="input-nominal" inputmode="numeric" min="1" step="1" placeholder="Contoh: 125" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="jamTransaksiHarian">Jam Transaksi Terakhir <span class="req-star">*</span></label>
+            <input type="time" id="jamTransaksiHarian" required />
+          </div>
+          <div class="form-group">
+            <label for="tabHpHarian">Posisi Tab / HP Outlet <span class="req-star">*</span></label>
+            <select id="tabHpHarian" required>
+              <option value="">-- Pilih Posisi Tab/HP --</option>
+              <option value="Aman di Brankas / Laci Terkunci">Aman di Brankas / Laci Terkunci</option>
+              <option value="Aman di Outlet (Charging)">Aman di Outlet (Charging)</option>
+              <option value="Dibawa Leader">Dibawa Leader</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-title">Setoran & Operasional Closing</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="uangModalHarian">Posisi Uang Modal <span class="req-star">*</span></label>
+            <select id="uangModalHarian" required>
+              <option value="">-- Pilih Posisi Uang Modal --</option>
+              <option value="Lengkap di Brankas / Laci">Lengkap di Brankas / Laci</option>
+              <option value="Lengkap di Outlet">Lengkap di Outlet</option>
+              <option value="Kurang / Selisih">Kurang / Selisih</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s2StatusHarian">Status Setoran S2 <span class="req-star">*</span></label>
+            <select id="s2StatusHarian" required>
+              <option value="">-- Pilih Status Setoran S2 --</option>
+              <option value="Sudah Setor Malam Ini">Sudah Setor Malam Ini</option>
+              <option value="Pending H+1 (Brankas)">Pending H+1 (Brankas)</option>
+              <option value="Belum Disetor">Belum Disetor</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="thawingHarian" />
+          <span>Sudah cek & siapkan <strong>Thawing</strong> untuk besok</span>
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" id="s1Harian" />
+          <span><strong>Setoran S1</strong> sudah disetor</span>
+        </label>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="uangPlusHarian">Uang Plus (Rp) <span class="req-star">*</span></label>
+            <input type="number" id="uangPlusHarian" class="input-nominal" inputmode="numeric" min="0" step="1" value="0" required />
+          </div>
+          <div class="form-group">
+            <label for="wasteNasiHarian">Waste Nasi (Porsi/Gram) <span class="req-star">*</span></label>
+            <input type="number" id="wasteNasiHarian" class="input-nominal" inputmode="numeric" min="0" step="1" value="0" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="gasHarian">Pembelian Gas (Rp) <span class="req-star">*</span></label>
+          <input type="number" id="gasHarian" class="input-nominal" inputmode="numeric" min="0" step="1" value="0" required />
+        </div>
+
+        <div id="valBannerHarian" class="val-banner"></div>
+        <button type="submit" id="btnSubmitHarian" class="btn-primary">SIMPAN CLOSING HARIAN</button>
+      </form>
+
+      <!-- TAB 2: SEGMENTASI MINGGUAN (simpanSegmentasiMingguan) -->
+      <form id="inputFormSeg" style="display:none;" onsubmit="handleSubmitSegmentasi(event)">
+        <div class="section-title">Periode & Outlet</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="bulanSegInput">Bulan & Tahun <span class="req-star">*</span></label>
+            <input type="month" id="bulanSegInput" required />
+          </div>
+          <div class="form-group">
+            <label for="mingguSegInput">Mingguan <span class="req-star">*</span></label>
+            <select id="mingguSegInput" required>
+              <option value="">-- Pilih Minggu --</option>
+              <option value="1">Minggu 1 (Tgl 1–7)</option>
+              <option value="2">Minggu 2 (Tgl 8–14)</option>
+              <option value="3">Minggu 3 (Tgl 15–21)</option>
+              <option value="4">Minggu 4 (Tgl 22–28)</option>
+              <option value="5">Minggu 5 (Tgl 29–30/31)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="spvSegInput">Nama SPV <span class="req-star">*</span></label>
+            <select id="spvSegInput" onchange="filterOutletSegInput()" required>
+              <option value="">-- Memuat SPV --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="outletSegInput">Nama Outlet <span class="req-star">*</span></label>
+            <select id="outletSegInput" required>
+              <option value="">-- Pilih SPV Dulu --</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-title">Rincian Sales (Rp) & CU per Channel (Wajib isi 0 jika kosong)</div>
+        <div id="weeklySegGrid" class="seg-grid"></div>
+        <span id="weeklySegSumText" class="seg-sync-note">Total Periode Terpilih: Rp.0 | 0 CU</span>
+
+        <div id="valBannerSeg" class="val-banner"></div>
+        <button type="submit" id="btnSubmitSeg" class="btn-primary">SIMPAN SEGMENTASI MINGGUAN</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SERVER_EXEC_URL = <?= JSON.stringify(typeof execUrl !== 'undefined' ? execUrl : '') ?>;
+    const SERVER_URL_SPV = <?= JSON.stringify(typeof urlSpv !== 'undefined' ? urlSpv : '') ?>;
+    const SERVER_URL_TM = <?= JSON.stringify(typeof urlTm !== 'undefined' ? urlTm : '') ?>;
+
+    const CHANNELS = [
+      { key: 'reguler', label: 'Reguler' },
+      { key: 'pesanan', label: 'Pesanan' },
+      { key: 'gofood', label: 'GoFood' },
+      { key: 'grabfood', label: 'GrabFood' },
+      { key: 'shopeefood', label: 'ShopeeFood' },
+      { key: 'qpon', label: 'Qpon' },
+      { key: 'tiktokshop', label: 'TikTok Shop' }
+    ];
+
+    const AUTH_STORAGE_KEY = 'jdl_auth_session_v1';
+    const AUTH_TTL_MS = 6 * 60 * 60 * 1000; // selaras 21600 detik CacheService
+    let currentUserEmail = '';
+    let currentUserRole = '';
+    let currentSessionToken = '';
+    let masterData = [];
+
+    const fmtRp = (num) => 'Rp.' + Math.round(Number(num) || 0).toLocaleString('id-ID');
+
+    document.addEventListener('wheel', function (e) {
+      const active = document.activeElement;
+      if (
+        active &&
+        active.tagName === 'INPUT' &&
+        (active.type === 'number' || active.classList.contains('input-nominal') || active.inputMode === 'numeric')
+      ) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    function simpanSesiLokal_(email, role, token) {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({
+        email: email,
+        role: role,
+        token: token,
+        savedAt: Date.now()
+      }));
+    }
+
+    function ambilSesiLokal_() {
+      try {
+        const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (!data || !data.email || !data.role || !data.token || !data.savedAt) return null;
+        if ((Date.now() - Number(data.savedAt)) > AUTH_TTL_MS) {
+          localStorage.removeItem(AUTH_STORAGE_KEY);
+          return null;
+        }
+        return data;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function hapusSesiLokal_() {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+    }
+
+    function resolveExecBaseUrl_() {
+      if (SERVER_EXEC_URL && SERVER_EXEC_URL.indexOf('/exec') !== -1) {
+        localStorage.setItem('jdl_exec_base_url', SERVER_EXEC_URL);
+        return SERVER_EXEC_URL;
+      }
+      const saved = localStorage.getItem('jdl_exec_base_url') || '';
+      if (saved && saved.indexOf('/exec') !== -1) return saved;
+      const refUrl = document.referrer || '';
+      const matchRef = refUrl.match(/(https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec)/);
+      if (matchRef && matchRef[1]) {
+        localStorage.setItem('jdl_exec_base_url', matchRef[1]);
+        return matchRef[1];
+      }
+      const curUrl = window.location.href || '';
+      const matchCur = curUrl.match(/(https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec)/);
+      if (matchCur && matchCur[1]) {
+        localStorage.setItem('jdl_exec_base_url', matchCur[1]);
+        return matchCur[1];
+      }
+      return '';
+    }
+
+    function bukaHalaman(target) {
+      const rawBase = resolveExecBaseUrl_() || '';
+      const cleanBase = rawBase.replace(/^["']+|["']+$/g, '').split('?')[0];
+      if (!cleanBase || cleanBase.indexOf('https://script.google.com/macros/s/') !== 0) {
+        showBanner_('valBannerHarian', 'URL Web App belum terbaca. Buka ulang dari link /exec utama.', false);
+        return;
+      }
+
+      let dest = cleanBase;
+      if (target === 'spv') {
+        dest = cleanBase + '?page=RekapSpv';
+      } else if (target === 'tm') {
+        dest = cleanBase + '?page=RekapTm';
+      }
+
+      window.open(dest, '_top');
+    }
+
+    function switchTab(mode) {
+      const isHarian = mode === 'harian';
+      document.getElementById('tabBtnHarian').classList.toggle('active', isHarian);
+      document.getElementById('tabBtnMingguan').classList.toggle('active', !isHarian);
+      document.getElementById('formClosingHarian').style.display = isHarian ? 'block' : 'none';
+      document.getElementById('inputFormSeg').style.display = isHarian ? 'none' : 'block';
+    }
+
+    function renderChannelInputs_() {
+      const grid = document.getElementById('weeklySegGrid');
+      grid.innerHTML = CHANNELS.map(ch => `
+        <div class="seg-row">
+          <div class="seg-label">${ch.label}</div>
+          <div class="seg-inputs">
+            <div>
+              <label for="sales_${ch.key}">Sales (Rp)</label>
+              <input type="number" id="sales_${ch.key}" class="input-nominal" inputmode="numeric" min="0" step="1" value="0" oninput="updateRekapRingkas_()" required />
+            </div>
+            <div>
+              <label for="cu_${ch.key}">CU (Customer Unit)</label>
+              <input type="number" id="cu_${ch.key}" class="input-nominal" inputmode="numeric" min="0" step="1" value="0" oninput="updateRekapRingkas_()" required />
+            </div>
+          </div>
+        </div>
+      `).join('');
+      updateRekapRingkas_();
+    }
+
+    function updateRekapRingkas_() {
+      let totalSales = 0;
+      let totalCu = 0;
+      CHANNELS.forEach(ch => {
+        const sVal = Number(document.getElementById('sales_' + ch.key)?.value || 0);
+        const cVal = Number(document.getElementById('cu_' + ch.key)?.value || 0);
+        totalSales += isNaN(sVal) ? 0 : sVal;
+        totalCu += isNaN(cVal) ? 0 : cVal;
+      });
+      document.getElementById('weeklySegSumText').textContent =
+        `Total Periode Terpilih: ${fmtRp(totalSales)} | ${Math.round(totalCu).toLocaleString('id-ID')} CU`;
+    }
+
+    function showBanner_(elId, msg, isOk) {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.className = 'val-banner show ' + (isOk ? 'ok' : 'err');
+    }
+
+    function tampilkanApp_(session) {
+      currentUserEmail = session.email;
+      currentUserRole = session.role;
+      currentSessionToken = session.token;
+
+      document.getElementById('loginBox').style.display = 'none';
+      document.getElementById('mainApp').style.display = 'block';
+      document.getElementById('userInfo').textContent = `${currentUserEmail} • ${currentUserRole}`;
+
+      const roleUp = String(currentUserRole || '').toUpperCase();
+      document.getElementById('btnNavSpv').style.display = (roleUp === 'SPV' || roleUp === 'TM') ? 'inline-block' : 'none';
+      document.getElementById('btnNavTm').style.display = (roleUp === 'TM') ? 'inline-block' : 'none';
+
+      muatMasterOutlet_();
+    }
+
+    function tampilkanLogin_() {
+      document.getElementById('mainApp').style.display = 'none';
+      document.getElementById('loginBox').style.display = 'block';
+    }
+
+    function handleLogout() {
+      const tok = currentSessionToken;
+      hapusSesiLokal_();
+      currentUserEmail = '';
+      currentUserRole = '';
+      currentSessionToken = '';
+      tampilkanLogin_();
+      if (tok && typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.logoutSesi(tok);
+      }
+    }
+
+    function handleLogin() {
+      const email = (document.getElementById('loginEmail').value || '').trim().toLowerCase();
+      if (!email || email.indexOf('@') === -1) {
+        showBanner_('loginBanner', 'Silakan masukkan alamat email yang terdaftar terlebih dahulu.', false);
+        return;
+      }
+      if (typeof google === 'undefined' || !google.script || !google.script.run) {
+        showBanner_('loginBanner', 'Jalankan halaman ini melalui link Web App Google Apps Script.', false);
+        return;
+      }
+
+      const btn = document.getElementById('btnLogin');
+      let selesai = false;
+      btn.disabled = true;
+      btn.textContent = 'MEMERIKSA...';
+      document.getElementById('loginBanner').className = 'val-banner';
+
+      const timer = setTimeout(function () {
+        if (selesai) return;
+        selesai = true;
+        btn.disabled = false;
+        btn.textContent = 'MASUK APLIKASI';
+        showBanner_('loginBanner', 'Waktu koneksi habis. Pastikan jaringan stabil lalu coba klik MASUK APLIKASI lagi.', false);
+      }, 15000);
+
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (selesai) return;
+          selesai = true;
+          clearTimeout(timer);
+          btn.disabled = false;
+          btn.textContent = 'MASUK APLIKASI';
+
+          if (res && res.diizinkan && res.token) {
+            if (res.baseUrl && res.baseUrl.indexOf('/exec') !== -1) {
+              localStorage.setItem('jdl_exec_base_url', res.baseUrl);
+            }
+            simpanSesiLokal_(res.email || email, res.role || 'LEADER', res.token);
+            tampilkanApp_({
+              email: res.email || email,
+              role: res.role || 'LEADER',
+              token: res.token
+            });
+          } else {
+            showBanner_('loginBanner', (res && res.pesan) || 'Email tidak terdaftar di JARIMANIS.', false);
+          }
+        })
+        .withFailureHandler(function (err) {
+          if (selesai) return;
+          selesai = true;
+          clearTimeout(timer);
+          btn.disabled = false;
+          btn.textContent = 'MASUK APLIKASI';
+          showBanner_('loginBanner', 'Gagal masuk: ' + (err && err.message ? err.message : err), false);
+        })
+        .loginManualEmail(email);
+    }
+
+    function muatMasterOutlet_() {
+      if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+      google.script.run
+        .withSuccessHandler(function (rows) {
+          masterData = Array.isArray(rows) ? rows : [];
+          const spvSet = [...new Set(masterData.map(r => r.spv).filter(Boolean))];
+          const optionsHtml = '<option value="">-- Pilih SPV --</option>' +
+            spvSet.map(spv => `<option value="${spv}">${spv}</option>`).join('');
+
+          document.getElementById('spvHarian').innerHTML = optionsHtml;
+          document.getElementById('spvSegInput').innerHTML = optionsHtml;
+
+          if (spvSet.length === 1) {
+            document.getElementById('spvHarian').value = spvSet[0];
+            document.getElementById('spvSegInput').value = spvSet[0];
+          }
+          filterOutletHarian();
+          filterOutletSegInput();
+        })
+        .withFailureHandler(function (err) {
+          const msg = (err && err.message) ? err.message : String(err);
+          if (msg.indexOf('Sesi login') !== -1) {
+            hapusSesiLokal_();
+            tampilkanLogin_();
+            showBanner_('loginBanner', msg, false);
+            return;
+          }
+          showBanner_('valBannerHarian', 'Gagal memuat master outlet: ' + msg, false);
+        })
+        .getMasterData(currentUserEmail, currentSessionToken);
+    }
+
+    function filterOutletHarian() {
+      const spvTerpilih = document.getElementById('spvHarian').value;
+      const outletSel = document.getElementById('outletHarian');
+      const list = spvTerpilih ? masterData.filter(r => r.spv === spvTerpilih) : masterData;
+      const outlets = [...new Set(list.map(r => r.outlet).filter(Boolean))];
+      outletSel.innerHTML = '<option value="">-- Pilih Outlet --</option>' +
+        outlets.map(o => `<option value="${o}">${o}</option>`).join('');
+    }
+
+    function filterOutletSegInput() {
+      const spvTerpilih = document.getElementById('spvSegInput').value;
+      const outletSel = document.getElementById('outletSegInput');
+      const list = spvTerpilih ? masterData.filter(r => r.spv === spvTerpilih) : masterData;
+      const outlets = [...new Set(list.map(r => r.outlet).filter(Boolean))];
+      outletSel.innerHTML = '<option value="">-- Pilih Outlet --</option>' +
+        outlets.map(o => `<option value="${o}">${o}</option>`).join('');
+    }
+
+    function handleSubmitHarian(e) {
+      e.preventDefault();
+      const formPayload = {
+        tanggal: document.getElementById('tglHarian').value,
+        spv: document.getElementById('spvHarian').value,
+        outlet: document.getElementById('outletHarian').value,
+        sales: document.getElementById('salesHarian').value,
+        cu: document.getElementById('cuHarian').value,
+        thawing: document.getElementById('thawingHarian').checked,
+        tabHp: document.getElementById('tabHpHarian').value,
+        uangModal: document.getElementById('uangModalHarian').value,
+        jamTransaksi: document.getElementById('jamTransaksiHarian').value,
+        s1: document.getElementById('s1Harian').checked,
+        s2: document.getElementById('s2StatusHarian').value,
+        uangPlus: document.getElementById('uangPlusHarian').value,
+        wasteNasi: document.getElementById('wasteNasiHarian').value,
+        gas: document.getElementById('gasHarian').value
+      };
+
+      const btn = document.getElementById('btnSubmitHarian');
+      btn.disabled = true;
+      btn.textContent = 'MENYIMPAN...';
+
+      google.script.run
+        .withSuccessHandler(function (pesanSukses) {
+          btn.disabled = false;
+          btn.textContent = 'SIMPAN CLOSING HARIAN';
+          showBanner_('valBannerHarian', pesanSukses || 'Laporan closing harian berhasil disimpan!', true);
+        })
+        .withFailureHandler(function (err) {
+          btn.disabled = false;
+          btn.textContent = 'SIMPAN CLOSING HARIAN';
+          const msg = (err && err.message) ? err.message : String(err);
+          showBanner_('valBannerHarian', msg, false);
+        })
+        .simpanLaporan(formPayload, currentUserEmail, currentSessionToken);
+    }
+
+    function handleSubmitSegmentasi(e) {
+      e.preventDefault();
+      const segments = {};
+      CHANNELS.forEach(ch => {
+        segments[ch.key] = {
+          sales: document.getElementById('sales_' + ch.key).value,
+          cu: document.getElementById('cu_' + ch.key).value
+        };
+      });
+
+      const payload = {
+        bulanTahun: document.getElementById('bulanSegInput').value,
+        mingguId: document.getElementById('mingguSegInput').value,
+        spv: document.getElementById('spvSegInput').value,
+        outlet: document.getElementById('outletSegInput').value,
+        segments: segments
+      };
+
+      const btn = document.getElementById('btnSubmitSeg');
+      btn.disabled = true;
+      btn.textContent = 'MENYIMPAN...';
+
+      google.script.run
+        .withSuccessHandler(function (pesanSukses) {
+          btn.disabled = false;
+          btn.textContent = 'SIMPAN SEGMENTASI MINGGUAN';
+          showBanner_('valBannerSeg', pesanSukses || 'Segmentasi mingguan berhasil disimpan!', true);
+        })
+        .withFailureHandler(function (err) {
+          btn.disabled = false;
+          btn.textContent = 'SIMPAN SEGMENTASI MINGGUAN';
+          const msg = (err && err.message) ? err.message : String(err);
+          showBanner_('valBannerSeg', msg, false);
+        })
+        .simpanSegmentasiMingguan(payload, currentUserEmail, currentSessionToken);
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      resolveExecBaseUrl_();
+      renderChannelInputs_();
+
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+
+      const tglEl = document.getElementById('tglHarian');
+      if (tglEl && !tglEl.value) tglEl.value = `${yyyy}-${mm}-${dd}`;
+
+      const blnEl = document.getElementById('bulanSegInput');
+      if (blnEl && !blnEl.value) blnEl.value = `${yyyy}-${mm}`;
+
+      const savedSession = ambilSesiLokal_();
+      if (savedSession) {
+        tampilkanApp_(savedSession);
+      } else {
+        tampilkanLogin_();
+      }
+    });
+  </script>
+</body>
+</html>
